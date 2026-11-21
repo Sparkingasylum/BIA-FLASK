@@ -34,6 +34,6 @@ def about():
 # This code executes when the script is run directly.
 if __name__ == '__main__':
     print("Starting Flask application...")
-    print("Open Your Application in Your Browser: http://localhost:81")
+    print("Open Your Application in Your Browser: httzp://localhost:81")
     # The app will run on port 81, accessible from any local IP address
     app.run(host='0.0.0.0', port=81, debug=True)
