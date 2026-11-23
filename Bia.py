@@ -1,8 +1,17 @@
 # This code imports the Flask library and some functions from it.
-from flask import Flask,render_template
+from flask import Flask,render_template, url_for, request, flash, redirect
+from flask_wtf import CSRFProtect
+from flask_wtf.csrf import generate_csrf
+
 
 # Create a Flask application instance
 app = Flask(__name__)
+app.secret_key = 'your_secret_key'  # Required for CSRF protection
+csrf = CSRFProtect(app)  # This automatically protects all POST routes
+# Create the csrf_token global variable
+@app.context_processor
+def inject_csrf_token():
+    return dict(csrf_token=generate_csrf())
 
 
 
@@ -27,7 +36,10 @@ def index():
 def about():
     # Render HTML with the name in a H1 tag
     return render_template('about.html', title="About")
-
+@app.route('/contact')
+def contact():
+    # Render HTML with the name in a H1 tag
+    return render_template('contact.html', title="Contact")
 
 # Run application
 #=========================================================
