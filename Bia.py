@@ -40,8 +40,9 @@ def about():
 def contact():
     # Render HTML with the name in a H1 tag
     return render_template('contact.html', title="Contact")
-@app.route('/logout', methods=('POST',))
+@app.route('/logout/)
 def logout():
+#clear the session and redirect to the home page with a flash message
     session.clear()
     flash(category='info', message='You have been logged out.')
     return redirect(url_for('index'))

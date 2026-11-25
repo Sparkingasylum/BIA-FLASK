@@ -53,10 +53,7 @@
  <div class="navbar-nav ms-auto"> <!-- this is the right hand side nav bar for the login and register links-->
 {% if session.get('user_id') %}
 <!-- User is logged in then logout -->
-    <form method="post" action="/logout">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <button type="submit" class="btn btn-link nav-link">Log Out</button>
-    </form>
+    <a class="nav-link" href="/logout">Logout</a>
 {% else %}
     <a class="nav-link" href="/login">Login</a>
     <a class="nav-link" href="/register">Register</a>
