@@ -2,6 +2,13 @@
 from flask import Flask,render_template, url_for, request, flash, redirect
 from flask_wtf import CSRFProtect
 from flask_wtf.csrf import generate_csrf
+import os
+from dotenv import load_dotenv #this code imports the load_dotenv function which must be installed via pip install python-dotenv. It is used to load environment variables from a .env file.
+import requests #istall via pip install requests. This code imports the requests library, which is used to make HTTP requests to external APIs.
+
+load_dotenv() # Reads your local .env file
+REED_API_KEY = os.getenv("REED_API_KEY") # Gets API key from .env file
+
 
 
 # Create a Flask application instance
@@ -40,12 +47,31 @@ def about():
 def contact():
     # Render HTML with the name in a H1 tag
     return render_template('contact.html', title="Contact")
-@app.route('/logout/)
+@app.route('/logout/')
 def logout():
 #clear the session and redirect to the home page with a flash message
     session.clear()
     flash(category='info', message='You have been logged out.')
     return redirect(url_for('index'))
+
+
+@app.route('/jobs')
+def jobs():
+    url = 'https://www.reed.co.uk/api/1.0/search'
+
+    # Makes only 20 results are taken from the API
+    parameters = {
+        'resultsToTake': 20
+    }
+
+    response = requests.get(url, params=parameters, auth=(REED_API_KEY, ''))
+    print("KEY:", REED_API_KEY)
+    print("STATUS:", response.status_code)
+    print("URL:", response.url)
+    data = response.json()
+    job_list = data.get('results', []) 
+
+    return render_template('jobs.html', title="Jobs", jobs=job_list)
 
 # Run application
 #=========================================================

@@ -1,0 +1,3 @@
+#protect virtual environment and files cause of Api calls to protect sensitive data and keys.
+.venv/
+.env
