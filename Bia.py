@@ -41,6 +41,10 @@ def contact():
     # Render HTML with the name in a H1 tag
     return render_template('contact.html', title="Contact")
 
+@app.route('/jobs')
+def jobs():
+    return render_template('jobs.html', title="Jobs")
+
 # Run application
 #=========================================================
 # This code executes when the script is run directly.
