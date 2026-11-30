@@ -2,7 +2,12 @@
 from flask import Flask,render_template, url_for, request, flash, redirect
 from flask_wtf import CSRFProtect
 from flask_wtf.csrf import generate_csrf
+import os
+from dotenv import load_dotenv
+import requests
 
+load_dotenv() # Reads your local .env file
+REED_API_KEY = os.getenv("REED_API_KEY") # Gets API key from .env file
 
 # Create a Flask application instance
 app = Flask(__name__)
@@ -43,7 +48,21 @@ def contact():
 
 @app.route('/jobs')
 def jobs():
-    return render_template('jobs.html', title="Jobs")
+    url = 'https://www.reed.co.uk/api/1.0/search'
+
+    # Makes only 20 results are taken from the API
+    parameters = {
+        'resultsToTake': 20
+    }
+
+    response = requests.get(url, params=parameters, auth=(REED_API_KEY, ''))
+    print("KEY:", REED_API_KEY)
+    print("STATUS:", response.status_code)
+    print("URL:", response.url)
+    data = response.json()
+    job_list = data.get('results', []) 
+
+    return render_template('jobs.html', title="Jobs", jobs=job_list)
 
 # Run application
 #=========================================================
