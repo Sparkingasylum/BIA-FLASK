@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+<!-- Page Content -->
+{% block content %}
+<table class="table">
+  <thead class="table-dark">
+    <tr>
+      <th scope="col">Job Title</th>
+      <th scope="col">Employer</th>
+      <th scope="col">Location</th>
+      <th scope="col">Salary</th>
+    </tr>l
+  </thead>
+  <tbody>
+    {% for job in jobs %}
+    <tr>
+        <td>{{ job['jobTitle']}}</td>
+        <td>{{ job['employerName']}}</td>
+        <td>{{ job['locationName']}}</td>  
+        <td>
+            {% if job['minimumSalary'] and job['maximumSalary'] %}
+            £{{ job['minimumSalary'] | int }} - £{{ job['maximumSalary'] | int }}
+            {% elif job['minimumSalary'] %}
+            £{{ job['minimumSalary'] | int }}
+            {% else %}
+                Not specified
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
