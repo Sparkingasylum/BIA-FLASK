@@ -10,7 +10,6 @@ load_dotenv() # Reads your local .env file
 REED_API_KEY = os.getenv("REED_API_KEY") # Gets API key from .env file
 
 
-
 # Create a Flask application instance
 app = Flask(__name__)
 app.secret_key = 'your_secret_key'  # Required for CSRF protection

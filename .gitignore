@@ -1,3 +1,6 @@
+<<<<<<< HEAD
 #protect virtual environment and files cause of Api calls to protect sensitive data and keys.
+=======
+>>>>>>> d84be010a8716c1b41e03de57a793851ca8c7132
 .venv/
 .env
