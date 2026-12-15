@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1> My wishlist</h1>
+<hr>
+<p> jobs you are interested in to apply for and save for later purposes.</p>
+<div class="row g-3">
+{% for jobs in saved_jobs %}
+ <div class="col-sm-6">
+    <div class="card h-100">
+        <div class="card-body">
+           <h2 class="card-title h5">{{ job['title'] }}</h2>
+                    <p class="card-text mb-1">{{ job['employer'] }}</p>
+                    <p class="card-text mb-1">{{ job['location'] }}</p>
+                    <p class="card-text mb-3">{{ job['salary'] }}</p>
+
+                    <a href="/job/{{ job['job_id'] }}" class="btn btn-sm btn-outline-dark">View job</a>
+
+                    <!-- Remove is a POST form, so it is protected by the CSRF token -->
+                    <form method="post" action="/wishlist/remove/{{ job['wishlist_id'] }}" class="d-inline">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                    </form>
+        </div>
+ </div>
+</div>
+
+{% else %}
+        <!-- shown when the user hasn't saved any jobs yet -->
+        <p>You haven't saved any jobs yet. <a href="/">Browse jobs</a> and click "Save to wishlist" on any you like.</p>
+    {% endfor %}
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+{% endblock %}

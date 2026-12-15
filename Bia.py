@@ -50,7 +50,12 @@ def login():
 
         email = request.form.get('email', '').strip()
         password = request.form.get('password', '')
-
+        user = users.get(email)
+        #Account not registered while login send them to register page
+        if user is None:
+            flash("No Account found with this email. Please register.", "error")
+        return redirect(url_for('register'))
+   
         user = users.get(email)
 
         if user and check_password_hash(user['password'], password):
@@ -70,8 +75,8 @@ def login():
             flash("Invalid email or password. Please try again.", "error")
 
     return render_template('login.html', title="Login")
-
-
+    
+   
 # REGISTER PAGE
 # ==========================================
 @app.route('/register/', methods=('GET', 'POST'))
