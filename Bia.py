@@ -161,8 +161,18 @@ def logout():
 def jobs():
     url = 'https://www.reed.co.uk/api/1.0/search'
 
+    # Gets the keywords the user typed. Empty string '' if nothing is typed
+    user_keywords = request.args.get('keyword', '').strip()
+
+    # Combines the users keyword with our own default filter (placements, grad jobs and internships)
+    if user_keywords:
+        search = f"{user_keywords} (graduate OR placement OR internship)" 
+    else:
+        search = "graduate OR placement OR internship" # If they left search blank then this is the default filter
+
     # Makes only 20 results are taken from the API
     parameters = {
+        'keywords': search,
         'resultsToTake': 20
     }
 
