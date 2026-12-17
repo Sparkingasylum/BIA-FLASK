@@ -139,7 +139,7 @@ def index():
     # Render HTML with the name in a H1 tag
     return render_template('index.html', greeting="Welcome", sitename=sitename)
 
-# About Page
+
 # About Page
 @app.route('/about')
 def about():
