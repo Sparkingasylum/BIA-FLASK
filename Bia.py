@@ -177,7 +177,6 @@ def jobs():
     }
 
     response = requests.get(url, params=parameters, auth=(REED_API_KEY, ''))
-    print("KEY:", REED_API_KEY)
     print("STATUS:", response.status_code)
     print("URL:", response.url)
     data = response.json()
