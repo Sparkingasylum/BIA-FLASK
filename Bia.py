@@ -48,13 +48,13 @@ def login():
 
     if request.method == 'POST':
 
-        email = request.form.get('email', '').strip()
+        email = request.form.get('email', '').strip().lower()
         password = request.form.get('password', '')
         user = users.get(email)
         #Account not registered while login send them to register page
         if user is None:
             flash("No Account found with this email. Please register.", "error")
-        return redirect(url_for('register'))
+            return redirect(url_for('register'))
    
         user = users.get(email)
 
@@ -140,7 +140,6 @@ def index():
     return render_template('index.html', greeting="Welcome", sitename=sitename)
 
 # About Page
-# About Page
 @app.route('/about')
 def about():
     # Render HTML with the name in a H1 tag
@@ -160,9 +159,18 @@ def logout():
 @app.route('/jobs')
 def jobs():
     url = 'https://www.reed.co.uk/api/1.0/search'
+    # Gets the keywords the user typed. Empty string '' if nothing is typed
+    user_keywords = request.args.get('keyword', '').strip()
+
+    # Combines the users keyword with our own default filter (placements, grad jobs and internships)
+    if user_keywords:
+        search = f"{user_keywords} (graduate OR placement OR internship)" 
+    else:
+        search = "graduate OR placement OR internship" # If they left search blank then this is the default filter
 
     # Makes only 20 results are taken from the API
     parameters = {
+        'keywords': search,
         'resultsToTake': 20
     }
 
