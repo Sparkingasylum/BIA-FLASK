@@ -174,7 +174,7 @@ def jobs():
 
     # Combines the users keyword with our own default filter (placements, grad jobs and internships)
     if user_keywords:
-        search = f"{user_keywords} (graduate OR placement OR internship)" 
+        search = f'"{user_keywords}" (graduate OR placement OR internship)'
     else:
         search = "graduate OR placement OR internship" # If they left search blank then this is the default filter
 
