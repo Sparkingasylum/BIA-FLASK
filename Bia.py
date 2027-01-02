@@ -160,37 +160,61 @@ def logout():
 @app.route('/jobs')
 def jobs():
     url = 'https://www.reed.co.uk/api/1.0/search'
-    # Gets the keywords the user typed. Empty string '' if nothing is typed
-    user_keywords = request.args.get('keyword', '').strip()
-
-    # Combines the users keyword with our own default filter (placements, grad jobs and internships)
-    if user_keywords:
-        search = f"{user_keywords} (graduate OR placement OR internship)" 
-    else:
-        search = "graduate OR placement OR internship" # If they left search blank then this is the default filter
 
     # Gets the keywords the user typed. Empty string '' if nothing is typed
     user_keywords = request.args.get('keyword', '').strip()
 
+    # Gets the location the user typed. Empty string '' if nothing is typed
+    user_location = request.args.get('location', '').strip()
+
+    # Gets the distance from location selected by user. 10 if nothing is typed
+    user_distance = request.args.get('distance','10', type=int)
+
+    # Gets the role type selected by the user. Selects all if nothing is typed
+    user_roles = request.args.get('role_type')
+
+    if not user_roles:
+        user_roles = ['graduate', 'placement', 'internship']
+
+    role_filter = f"({' OR '.join(user_roles)})"
+
     # Combines the users keyword with our own default filter (placements, grad jobs and internships)
     if user_keywords:
-        search = f'"{user_keywords}" (graduate OR placement OR internship)'
+        search = f'"{user_keywords}" {role_filter}' 
     else:
-        search = "graduate OR placement OR internship" # If they left search blank then this is the default filter
+        search = role_filter # If they left search blank then this is the default filter
 
-    # Makes only 20 results are taken from the API
+    # The parameters which the user defines that will go into their search
     parameters = {
         'keywords': search,
-        'resultsToTake': 20
+        'resultsToTake': 20,  # Makes sure only 20 results are taken from the API
     }
+
+    # Reads current page of the URL. Default is page 1
+    page = request.args.get('page', 1, type=int)
+    if page < 1:
+        page = 1
+
+    search_args = request.args.to_dict(flat=False)
+    search_args.pop('page',None)
+
+    # API lets us skip job listings. This skips job listings according to the page we are on
+    parameters['resultsToSkip'] = (page - 1) * 20 
+
+    # If the location field is blank, no location will be in the parameters
+    if user_location:
+        parameters['locationName'] = user_location
+        parameters['distanceFromLocation'] = user_distance
 
     response = requests.get(url, params=parameters, auth=(REED_API_KEY, ''))
     print("STATUS:", response.status_code)
     print("URL:", response.url)
     data = response.json()
+    total_results = data.get('totalResults', 0)
+    has_next = (page * 20) < total_results # Doesn't let user go to the next page if there are no more job listings
     job_list = data.get('results', []) 
 
-    return render_template('jobs.html', title="Jobs", jobs=job_list)
+    return render_template('jobs.html', title="Jobs", jobs=job_list, page=page, has_next=has_next, search_args=search_args)
 
 # Run application
 #=========================================================

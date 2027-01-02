@@ -3,8 +3,39 @@
 <!-- Page Content -->
 {% block content %}
 <form method="GET" class="row g-2 mb-3">
-  <div class="col-md-5">
+  <div class="col-md-3">
     <input type="text" name="keyword" class="form-control" placeholder="Job title or skill...">
+  </div>
+
+  <div class="col-md-2">
+    <input type="text" name="location" class="form-control" placeholder="City or postcode (e.g: Sheffield, S6)...">
+  </div>
+
+  <div class="col-md-3">
+    <div class="btn-group w-100" role="group">
+      <input type="checkbox" class="btn-check" name="role_type" value="graduate" id="btnGrad" autocomplete="off">
+      <label class="btn btn-outline-secondary" for="btnGrad">Grad</label>
+
+      <input type="checkbox" class="btn-check" name="role_type" value="placement" id="btnPlace" autocomplete="off">
+      <label class="btn btn-outline-secondary" for="btnPlace">Placement</label>
+     
+      <input type="checkbox" class="btn-check" name="role_type" value="internship" id="btnIntern" autocomplete="off">
+      <label class="btn btn-outline-secondary" for="btnIntern">Intern</label>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <select name="distance" class="form-select">
+      <option value="0">Exact location</option>
+      <option value="5">Within 5 miles</option>
+      <option value="10" selected>Within 10 miles</option>
+      <option value="15">Within 15 miles</option>
+      <option value="30">Within 30 miles</option>
+    </select>
+  </div>
+
+  <div class="col-md-2">
+    <button type="submit" class="btn btn-secondary w-50">Search</button>
   </div>
 </form>
 <table class="table">
@@ -36,4 +67,25 @@
     {% endfor %}
   </tbody>
 </table>
+
+<div class="d-flex justify-content-between align-items-center my-4">
+  {% if page > 1 %}
+    <a href="{{ url_for('jobs', page=page-1, **search_args) }}" class="btn btn-outline-primary">
+      &laquo; Previous
+    </a>
+  {% else %}
+    <button class="btn btn-outline-secondary" disabled>&laquo; Previous</button>
+  {% endif %}
+
+  <span>Page {{ page }}</span>
+
+  {% if has_next %}
+    <a href="{{ url_for('jobs', page=page+1, **search_args) }}" class="btn btn-outline-primary">
+      Next &raquo;
+    </a>
+  {% else %}
+    <button class="btn btn-outline-secondary" disabled>Next &raquo;</button>
+  {% endif %}
+</div>
+
 {% endblock %}
